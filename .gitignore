@@ -1,0 +1,6 @@
+data/results.jsonl
+data/sessions/*.json
+data/*.log
+public/videos/*.mp4
+!data/sessions/.gitkeep
+!public/videos/.gitkeep

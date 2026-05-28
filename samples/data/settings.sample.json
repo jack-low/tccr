@@ -1,0 +1,9 @@
+{
+  "total_questions": 2,
+  "true_false_ratio": 0.5,
+  "true_false_instruction": "内容として正しいものを○、誤っているものは×と回答してください。",
+  "training_start_at": "",
+  "training_end_at": "",
+  "training_material_url": "",
+  "admin_token": "change-me-before-use"
+}

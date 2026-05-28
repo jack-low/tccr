@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>API受信テスト</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app-shell">
+    <section class="panel">
+        <span class="eyebrow">API Debug</span>
+        <h1>API受信テスト</h1>
+        <p class="muted">PHP側でPOST JSONを受け取れているか確認します。</p>
+        <button id="sendBtn" type="button">APIへ送信</button>
+        <pre id="result" class="debug-output">未送信</pre>
+    </section>
+</main>
+<script type="module" src="js/api-test.js"></script>
+</body>
+</html>

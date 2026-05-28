@@ -1,0 +1,58 @@
+[
+  {
+    "id": "training-default-v1",
+    "training_id": "training-default",
+    "version_number": 1,
+    "version_name": "version 1",
+    "status": "published",
+    "title": "サンプル研修",
+    "subtitle": "Sample Training",
+    "description": "これは公開用のサンプル研修です。",
+    "brandLabel": "SAMPLE",
+    "departmentCodeLabel": "所属コード",
+    "videoTitle": "研修動画",
+    "videoLead": "動画を最後まで視聴してください。",
+    "videoPath": "videos/training.mp4",
+    "quizTitle": "確認テスト",
+    "quizLead": "サンプル問題に回答してください。",
+    "training_material_url": "",
+    "training_start_at": "",
+    "training_end_at": "",
+    "total_questions": 2,
+    "true_false_ratio": 0.5,
+    "true_false_instruction": "内容として正しいものを○、誤っているものは×と回答してください。",
+    "questions": [
+      {
+        "id": 1,
+        "type": "choice4",
+        "question_text": "サンプル研修の目的として正しいものはどれですか？",
+        "choices": {
+          "A": "公開用の動作確認をする",
+          "B": "実在する受講履歴を公開する",
+          "C": "機密情報を保存する",
+          "D": "認証を無効化する"
+        },
+        "correct_choice": "A",
+        "explanation": "サンプルは公開用の動作確認のために用意しています。",
+        "is_active": true
+      },
+      {
+        "id": 2,
+        "type": "true_false",
+        "instruction_text": "内容として正しいものを○、誤っているものは×と回答してください。",
+        "statement_text": "公開リポジトリには実データを含めない。",
+        "choices": {
+          "O": "○",
+          "X": "×"
+        },
+        "correct_choice": "O",
+        "explanation": "実データ、受講結果、セッション、動画は公開リポジトリに含めません。",
+        "is_active": true
+      }
+    ],
+    "published_at": "",
+    "created_by": "sample",
+    "created_at": "",
+    "updated_at": ""
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "total_questions": 5,
+  "true_false_ratio": 0.3,
+  "true_false_instruction": "動画の内容を示す設問文として、正しいものを○、誤っているものは×と回答してください。",
+  "training_start_at": "",
+  "training_end_at": "",
+  "training_material_url": "",
+  "admin_token": "change-me-before-use"
+}

@@ -1,0 +1,152 @@
+[{
+  "id": "training-default-v1",
+  "training_id": "training-default",
+  "version_number": 1,
+  "version_name": "version 1",
+  "status": "published",
+  "title": "簡易研修CBT",
+  "subtitle": "Training Video & Confirmation Test",
+  "description": "研修動画を視聴後、確認テストへ回答してください。",
+  "brandLabel": "LOCAL TRAINING",
+  "departmentCodeLabel": "所属コード",
+  "videoTitle": "研修動画",
+  "videoLead": "動画を最後まで視聴すると、設問へ進めます。",
+  "videoPath": "videos/training.mp4",
+  "quizTitle": "確認テスト",
+  "quizLead": "4択問題を中心に、○×問題も出題されます。",
+  "training_material_url": "",
+  "training_start_at": "",
+  "training_end_at": "",
+  "total_questions": 5,
+  "true_false_ratio": 0.3,
+  "true_false_instruction": "動画の内容を示す設問文として、正しいものを○、誤っているものは×と回答してください。",
+  "questions": [
+    {
+      "id": 1,
+      "type": "choice4",
+      "question_text": "研修動画の内容として正しいものはどれですか？",
+      "choices": {
+        "A": "動画の内容を確認したうえで、設問に回答する",
+        "B": "動画を確認せずに回答してもよい",
+        "C": "氏名を入力せずに進めてもよい",
+        "D": "回答は保存されない"
+      },
+      "correct_choice": "A",
+      "explanation": "研修動画の確認後に設問へ回答します。",
+      "is_active": false
+    },
+    {
+      "id": 2,
+      "type": "choice4",
+      "question_text": "研修後に必要な行動として正しいものはどれですか？",
+      "choices": {
+        "A": "動画を閉じて終了する",
+        "B": "回答を確認し、送信する",
+        "C": "未回答のまま終了する",
+        "D": "別の人のIDで回答する"
+      },
+      "correct_choice": "B",
+      "explanation": "回答確認後、送信まで行うことで完了します。",
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "type": "choice4",
+      "question_text": "職員IDと氏名の扱いとして正しいものはどれですか？",
+      "choices": {
+        "A": "任意の文字でよい",
+        "B": "他人の情報を使ってよい",
+        "C": "本人の職員IDと氏名を入力する",
+        "D": "空欄のままでよい"
+      },
+      "correct_choice": "C",
+      "explanation": "本人確認用として職員IDと氏名を入力します。",
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "type": "choice4",
+      "question_text": "確認テストの目的として最も適切なものはどれですか？",
+      "choices": {
+        "A": "動画を再生できるか確認するため",
+        "B": "研修内容の理解度を確認するため",
+        "C": "職員IDを変更するため",
+        "D": "動画ファイルを保存するため"
+      },
+      "correct_choice": "B",
+      "explanation": "確認テストは研修内容の理解度を確認するためのものです。",
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "type": "choice4",
+      "question_text": "回答送信前に行うべきことはどれですか？",
+      "choices": {
+        "A": "回答内容を確認する",
+        "B": "ブラウザを閉じる",
+        "C": "動画ファイルを削除する",
+        "D": "職員IDを空欄にする"
+      },
+      "correct_choice": "A",
+      "explanation": "送信前に回答確認画面で内容を確認します。",
+      "is_active": true
+    },
+    {
+      "id": 6,
+      "type": "choice4",
+      "question_text": "未回答の設問がある場合の扱いとして正しいものはどれですか？",
+      "choices": {
+        "A": "そのまま送信できる",
+        "B": "自動で正解になる",
+        "C": "回答確認へ進めない",
+        "D": "スコアに影響しない"
+      },
+      "correct_choice": "C",
+      "explanation": "未回答がある場合は回答確認へ進めない仕様です。",
+      "is_active": true
+    },
+    {
+      "id": 7,
+      "type": "true_false",
+      "instruction_text": "動画の内容を示す設問文として、正しいものを○、誤っているものは×と回答してください。",
+      "statement_text": "研修動画を最後まで確認してから、設問に回答する。",
+      "choices": {
+        "O": "○",
+        "X": "×"
+      },
+      "correct_choice": "O",
+      "explanation": "動画視聴後に設問へ進む流れです。",
+      "is_active": true
+    },
+    {
+      "id": 8,
+      "type": "true_false",
+      "instruction_text": "動画の内容を示す設問文として、正しいものを○、誤っているものは×と回答してください。",
+      "statement_text": "本人以外の職員IDを使用して回答してもよい。",
+      "choices": {
+        "O": "○",
+        "X": "×"
+      },
+      "correct_choice": "X",
+      "explanation": "本人の職員IDで回答します。",
+      "is_active": true
+    },
+    {
+      "id": 9,
+      "type": "true_false",
+      "instruction_text": "動画の内容を示す設問文として、正しいものを○、誤っているものは×と回答してください。",
+      "statement_text": "確認テストは、研修内容の理解度を確認するために実施する。",
+      "choices": {
+        "O": "○",
+        "X": "×"
+      },
+      "correct_choice": "O",
+      "explanation": "確認テストの目的は理解度確認です。",
+      "is_active": true
+    }
+  ],
+  "published_at": "",
+  "created_by": "sample",
+  "created_at": "",
+  "updated_at": ""
+}]

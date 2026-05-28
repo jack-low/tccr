@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研修管理</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+    <main class="admin-shell">
+        <header class="admin-header">
+            <div>
+                <span class="eyebrow">TRAINING ADMIN</span>
+                <h1>研修管理</h1>
+            </div>
+            <div class="admin-auth">
+                <label>管理トークン<input id="adminToken" type="password" value="change-me-before-use"></label>
+                <button id="refreshBtn" type="button" class="secondary-button">再読込</button>
+            </div>
+        </header>
+
+        <nav class="admin-tabs" aria-label="管理メニュー">
+            <button type="button" class="active" data-panel="trainingPanel">研修設定</button>
+            <button type="button" data-panel="questionsPanel">問題管理</button>
+            <button type="button" data-panel="csvPanel">CSV一括</button>
+            <button type="button" data-panel="resultsPanel">結果確認</button>
+        </nav>
+
+        <section id="trainingPanel" class="admin-panel">
+            <h2>研修設定</h2>
+            <div id="versionStatus" class="version-status"></div>
+            <div class="admin-grid two">
+                <label>タイトル<input id="title" type="text"></label>
+                <label>サブタイトル<input id="subtitle" type="text"></label>
+                <label>ブランド表示<input id="brandLabel" type="text"></label>
+                <label>動画パス<input id="videoPath" type="text"></label>
+                <label>研修開始<input id="trainingStartAt" type="datetime-local"></label>
+                <label>研修終了<input id="trainingEndAt" type="datetime-local"></label>
+                <label>出題数<input id="totalQuestions" type="number" min="1" max="100"></label>
+                <label>○×比率<input id="trueFalseRatio" type="number" min="0" max="1" step="0.1"></label>
+            </div>
+            <label>説明<textarea id="description" rows="3"></textarea></label>
+            <label>研修資料URL<textarea id="trainingMaterialUrl" rows="2"></textarea></label>
+            <label>○×共通指示文<textarea id="trueFalseInstruction" rows="3"></textarea></label>
+            <div class="button-row">
+                <button id="createVersionBtn" type="button" class="secondary-button">新しいバージョンを作成</button>
+                <button id="publishVersionBtn" type="button" class="primary-button">選択中を公開</button>
+                <button id="archiveVersionBtn" type="button" class="danger-button">draft をアーカイブ</button>
+                <button id="saveTrainingBtn" type="button" class="primary-button">研修設定を保存</button>
+                <label class="file-button">動画MP4を登録<input id="videoFile" type="file" accept="video/mp4"></label>
+            </div>
+            <div id="versionList" class="admin-list"></div>
+        </section>
+
+        <section id="questionsPanel" class="admin-panel hidden">
+            <h2>問題管理</h2>
+            <div class="admin-grid two">
+                <label>問題ID<input id="questionId" type="number" min="0" placeholder="新規は空欄"></label>
+                <label>種別
+                    <select id="questionType">
+                        <option value="choice4">4択</option>
+                        <option value="true_false">○×</option>
+                    </select>
+                </label>
+            </div>
+            <label>設問文<textarea id="questionText" rows="3"></textarea></label>
+            <label>○× 判断対象文<textarea id="statementText" rows="3"></textarea></label>
+            <div class="admin-grid four">
+                <label>A<input id="choiceA" type="text"></label>
+                <label>B<input id="choiceB" type="text"></label>
+                <label>C<input id="choiceC" type="text"></label>
+                <label>D<input id="choiceD" type="text"></label>
+            </div>
+            <div class="admin-grid two">
+                <label>正解<input id="correctChoice" type="text" placeholder="A/B/C/D または O/X"></label>
+                <label class="checkbox-label"><input id="isActive" type="checkbox" checked> 有効</label>
+            </div>
+            <label>解説<textarea id="explanation" rows="3"></textarea></label>
+            <div class="button-row">
+                <button id="newQuestionBtn" type="button" class="secondary-button">新規入力</button>
+                <button id="saveQuestionBtn" type="button" class="primary-button">問題を保存</button>
+                <button id="deleteQuestionBtn" type="button" class="danger-button">問題を削除</button>
+            </div>
+            <div id="questionList" class="admin-list"></div>
+        </section>
+
+        <section id="csvPanel" class="admin-panel hidden">
+            <h2>CSV一括投稿</h2>
+            <div class="button-row">
+                <button id="downloadTemplateBtn" type="button" class="secondary-button">テンプレートをエクスポート</button>
+                <button id="importAppendBtn" type="button" class="primary-button">追記で取り込み</button>
+                <button id="importReplaceBtn" type="button" class="danger-button">置換で取り込み</button>
+            </div>
+            <textarea id="csvInput" class="csv-box" rows="14" placeholder="CSVを貼り付け"></textarea>
+        </section>
+
+        <section id="resultsPanel" class="admin-panel hidden">
+            <h2>結果確認</h2>
+            <div class="admin-grid two">
+                <label>所属コードで絞り込み
+                    <select id="resultDepartmentFilter"></select>
+                </label>
+                <label>バージョンで絞り込み
+                    <select id="resultVersionFilter"></select>
+                </label>
+            </div>
+            <div id="summaryCards" class="summary-grid"></div>
+            <div class="chart-grid">
+                <canvas id="scoreChart" width="520" height="260"></canvas>
+                <canvas id="dateChart" width="520" height="260"></canvas>
+                <canvas id="departmentChart" width="520" height="260"></canvas>
+                <canvas id="versionChart" width="520" height="260"></canvas>
+            </div>
+            <div class="button-row">
+                <button id="exportResultsJsonBtn" type="button" class="secondary-button">結果JSONをエクスポート</button>
+            </div>
+            <div id="resultList" class="admin-list"></div>
+        </section>
+
+        <p id="adminMessage" class="admin-message"></p>
+    </main>
+</body>
+</html>

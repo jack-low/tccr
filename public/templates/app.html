@@ -1,0 +1,82 @@
+<header class="hero">
+    <div>
+        <span class="eyebrow">{brandLabel}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+    </div>
+    <div class="hero-badge">{subtitle}</div>
+</header>
+
+<nav id="stepper" class="stepper" aria-label="進行状況">
+    <div class="step active" data-step="loginScreen"><span>1</span>ログイン</div>
+    <div class="step" data-step="videoScreen"><span>2</span>動画</div>
+    <div class="step" data-step="quizScreen"><span>3</span>回答</div>
+    <div class="step" data-step="confirmScreen"><span>4</span>確認</div>
+    <div class="step" data-step="resultScreen"><span>5</span>終了</div>
+</nav>
+
+<section id="loginScreen" class="screen panel">
+    <h2>{loginTitle}</h2>
+    <p class="muted">{loginLead}</p>
+
+    <div class="form-grid">
+        <label>
+            <span>{staffIdLabel}</span>
+            <input type="text" id="staffId" autocomplete="off" placeholder="例：A001">
+        </label>
+
+        <label>
+            <span>{nameLabel}</span>
+            <input type="text" id="name" autocomplete="off" placeholder="例：山田 太郎">
+        </label>
+
+        <label>
+            <span>{departmentCodeLabel}</span>
+            <input type="text" id="departmentCode" autocomplete="off" placeholder="例：HR001">
+        </label>
+    </div>
+
+    <button id="loginBtn" type="button" class="primary-button">{startButton}</button>
+</section>
+
+<section id="videoScreen" class="screen panel hidden">
+    <h2>{videoTitle}</h2>
+    <p class="muted">{videoLead}</p>
+
+    <div class="video-frame">
+        <video id="trainingVideo" controls>
+            <source src="{videoPath}" type="video/mp4">
+            お使いのブラウザは動画再生に対応していません。
+        </video>
+    </div>
+
+    <p id="videoMessage" class="notice">{videoMessage}</p>
+
+    <button id="toQuizBtn" type="button" class="primary-button hidden">{toQuizButton}</button>
+</section>
+
+<section id="quizScreen" class="screen panel hidden">
+    <h2>{quizTitle}</h2>
+    <p class="muted">{quizLead}</p>
+
+    <form id="quizForm"></form>
+
+    <button id="confirmBtn" type="button" class="primary-button">{confirmButton}</button>
+</section>
+
+<section id="confirmScreen" class="screen panel hidden">
+    <h2>{confirmTitle}</h2>
+    <p class="muted">{confirmLead}</p>
+
+    <div id="confirmList"></div>
+
+    <div class="button-row">
+        <button id="backBtn" type="button" class="secondary-button">{backButton}</button>
+        <button id="submitBtn" type="button" class="primary-button">{submitButton}</button>
+    </div>
+</section>
+
+<section id="resultScreen" class="screen panel hidden">
+    <h2>{resultTitle}</h2>
+    <div id="result"></div>
+</section>
